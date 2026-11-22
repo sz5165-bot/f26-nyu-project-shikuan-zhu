@@ -5,6 +5,36 @@
 
 ## Project Log
 
+### Week 10 — November 22, 2026
+
+**Event Plan**
+
+- **User story:** As a beginner guitar player, I want feedback based on how practice felt and the ability to correct my completion choices.
+- **The event:** A `change` event on the existing reflection radio buttons reads `event.target.value`. The exercise buttons continue using clicks to toggle completion.
+- **State:** `selectedFeeling` starts at `"just-right"`. A `Set` stores completed exercise IDs, starting with Chords. Exercises can now be completed or cancelled independently.
+- **My function:** `getReflectionMessage(feeling)` accepts a feeling value and returns feedback text. `render()` uses the result in the existing reflection heading.
+
+
+**What changed:** I connected the reflection choices to feedback without adding a new section. I also made all three exercise buttons reversible. Completing or cancelling an exercise updates its card, daily progress and weekly total.
+
+**Why redraw on every event:** Each handler changes state and calls `render()` instead of updating individual parts of the page. This keeps the feedback, selected option, cards and counts consistent when the interactions are used together.
+
+**What was hard, and what I tried:** The previous code disabled completed buttons and required a fixed order. To allow cancellation, I changed the handler to add or delete the exercise ID and let `render()` calculate each card’s appearance. I also used `white-space: pre-line` to display the feedback’s line breaks.
+
+**What happened when I tried to break it:** I tested repeatedly toggling the "Reflection" option and switching between different practice statuses. After deselecting the "Chords" exercise, the progress was displayed as `0 / 3`; upon completing all exercises, the progress updated to `3 / 3`, and 5 days of practice were recorded. When one of the exercises was subsequently deselected, the weekly total returned to 4 days practiced. The "Reflection" option remained selected, and the weekly practice list continued to show 7 entries.
+
+**My browser test:** I tested all three reflection choices and confirmed that each displayed the correct feedback. Repeatedly completing and cancelling exercises kept the daily progress between 0 / 3 and 3 / 3. The weekly total changed to 5 days when all exercises were complete and returned to 4 after cancellation. Both interactions worked together without losing the selected feeling, and the weekly list stayed at seven entries. No red errors appeared in the Console.
+
+**What I learned or changed my mind about:** A completion action does not have to be permanent. Storing exercise IDs lets me add and remove choices while deriving the count, rather than manually increasing and decreasing several displays.
+
+**Question for Joey:** For reversible exercise completion, is a toggle button with `aria-pressed` appropriate, or would a checkbox with a `change` event be clearer?
+
+**Next week's goal:** Explore saving feelings and completed exercises by date and restoring them after a refresh.
+
+**AI use:**My primary use of AI this week involved getting assistance with code changes I didn’t yet fully grasp—specifically, replacing fixed-sequence logic with a reversible completion mechanism. The AI ​​explained how `Set.add()` and `Set.delete()` affect state and helped me simulate repeated operations.
+
+---
+
 ### Week 9 — November 15, 2026
 
 **Render Plan**

@@ -108,47 +108,61 @@ const weekContainer = document.getElementById("week-container");
 const weeklyTotal = document.getElementById("weekly-total");
 const todayLabel = document.getElementById("today-label");
 
-// render: updates the exercise cards, daily progress and seven-day practice record from state.
+// REFLECTION STATE
+let selectedFeeling = "just-right";
+
+const reflectionMessage = document.getElementById("reflection-message");
+const reflectionInputs = document.querySelectorAll(
+  '#reflection-options input[name="practice-feeling"]'
+);
+
+// Returns the feedback message for a practice feeling.
+function getReflectionMessage(feeling) {
+  if (feeling === "challenging") {
+    return "Small steps.\nKeep going.";
+  } else if (feeling === "easy") {
+    return "Ready for\nmore?";
+  } else {
+    return "Today,\nwell played.";
+  }
+}
+
+// render: updates practice cards, the weekly record and reflection feedback from state.
 function render() {
   const total = exerciseOrder.length;
   const completedCount = exerciseOrder.filter(
     (id) => completedExercises.has(id)
   ).length;
-  const nextExercise = exerciseOrder.find(
-    (id) => !completedExercises.has(id)
-  );
   const dayIsComplete = completedCount === total;
 
-  // Draw each exercise card from its ID.
-  practiceCards.forEach((card) => {
-    const id = card.dataset.exercise;
-    const isComplete = completedExercises.has(id);
+  // Draw every card from its own completion state.
+practiceCards.forEach((card) => {
+  const id = card.dataset.exercise;
+  const isComplete = completedExercises.has(id);
+  const button = card.querySelector(".practice-step-button");
 
-    card.classList.toggle("card-primary", isComplete);
-    card.classList.toggle("card-surface", !isComplete && id === "rhythm");
-    card.classList.toggle("card-accent", !isComplete && id === "song-section");
+  card.classList.toggle("card-primary", isComplete);
+  card.classList.toggle(
+    "card-surface",
+    !isComplete && id !== "song-section"
+  );
+  card.classList.toggle(
+    "card-accent",
+    !isComplete && id === "song-section"
+  );
 
-    const button = card.querySelector(".practice-step-button");
-    if (!button) return; // Chords already has a static Completed label.
+  if (!button) return;
 
-    const isNext = id === nextExercise;
-    button.disabled = !isNext;
+  button.disabled = false;
+  button.textContent = isComplete ? "Completed" : "Mark complete";
+  button.setAttribute("aria-pressed", String(isComplete));
 
-    if (isComplete) {
-      button.textContent = "Completed";
-    } else if (isNext) {
-      button.textContent = "Mark complete";
-    } else {
-      button.textContent = "Ready to start";
-    }
-
-    if (isNext) {
-      const title = card.querySelector("h3").textContent.trim();
-      button.setAttribute("aria-label", `Mark ${title} complete`);
-    } else {
-      button.removeAttribute("aria-label");
-    }
-  });
+  const title = card.querySelector("h3").textContent.trim();
+  button.setAttribute("aria-label", `Toggle completion for ${title}`);
+  button.title = isComplete
+    ? "Click to undo completion"
+    : "Click to mark complete";
+});
 
   // Calculate the count and progress bar from the same state.
   practiceCount.textContent =
@@ -168,7 +182,13 @@ function render() {
     // Only the sample day marked as today follows the exercise state.
     if (record.today) {
       isComplete = dayIsComplete;
-      status = isComplete ? "Completed" : "In progress";
+      if (isComplete) {
+  status = "Completed";
+} else if (completedCount > 0) {
+  status = "In progress";
+} else {
+  status = "Not started";
+}
       todayText = `Today: ${record.day}`;
     }
 
@@ -200,8 +220,15 @@ function render() {
     weekContainer.appendChild(item);
   });
 
-  weeklyTotal.textContent = `${completedDays} days practiced`;
+    weeklyTotal.textContent = `${completedDays} days practiced`;
   todayLabel.textContent = todayText;
+
+  // Draw the feedback and selected radio button from state.
+  reflectionMessage.textContent = getReflectionMessage(selectedFeeling);
+
+  reflectionInputs.forEach((input) => {
+    input.checked = input.value === selectedFeeling;
+  });
 }
 
 practiceCards.forEach((card) => {
@@ -209,13 +236,23 @@ practiceCards.forEach((card) => {
   if (!button) return;
 
   button.addEventListener("click", () => {
-    const nextExercise = exerciseOrder.find(
-      (id) => !completedExercises.has(id)
-    );
-    if (card.dataset.exercise !== nextExercise) return;
+    const id = card.dataset.exercise;
 
-    completedExercises.add(card.dataset.exercise);
-    render();// Update the page after clicking
+    if (completedExercises.has(id)) {
+      completedExercises.delete(id);
+    } else {
+      completedExercises.add(id);
+    }
+
+    render();
+  });
+});
+
+// Read the user's choice, update state, then redraw.
+reflectionInputs.forEach((input) => {
+  input.addEventListener("change", (event) => {
+    selectedFeeling = event.target.value;
+    render();
   });
 });
 

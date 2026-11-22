@@ -556,6 +556,7 @@ progress::-moz-progress-bar {
   margin-bottom: 12px;
   font-size: 44px;
   line-height: 1.1;
+  white-space: pre-line;
 }
 
 .reflection-options {

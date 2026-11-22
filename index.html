@@ -169,7 +169,14 @@
 
           <div class="practice-card-footer">
             <p class="duration">5 min</p>
-            <p class="status">Completed</p>
+            <button
+              class="status practice-step-button"
+              type="button"
+              aria-label="Toggle completion for Chords"
+              aria-pressed="true"
+            >
+  Completed
+</button>
           </div>
         </article>
 
@@ -205,8 +212,8 @@
 
           <div class="practice-card-footer">
             <p class="duration">5 min</p>
-            <button class="status practice-step-button" type="button" disabled>
-  Ready to start
+            <button class="status practice-step-button" type="button">
+  Mark complete
 </button>
           </div>
         </article>
@@ -272,12 +279,16 @@
         <h2 id="reflection-heading">Daily Reflection</h2>
 
         <div class="panel card-accent">
-          <h3 class="reflection-message">
+          <h3
+            id="reflection-message"
+            class="reflection-message"
+            aria-live="polite"
+          >
             Today,<br />
             well played.
           </h3>
 
-          <fieldset class="reflection-options">
+          <fieldset id="reflection-options" class="reflection-options">
             <legend>How did practice feel?</legend>
 
             <div class="reflection-choices">
