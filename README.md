@@ -5,6 +5,80 @@
 
 ## Project Log
 
+### Week 11 — November 23, 2026
+
+#### USER STORY AUDIT
+
+**MAIN STORY:** As a beginner guitar player, I want to practice for 15 minutes every day and track my progress so I can build a consistent practice habit.
+
+**Criterion 1:** The user can follow a clear 15-minute daily practice routine.
+- **Status:** ✅ Done
+- **Notes:** The page displays three exercises—Chords, Rhythm and Song Section—with instructions and a five-minute duration each.
+
+**Criterion 2:** The user can mark exercises complete and see their progress.
+- **Status:** ✅ Done
+- **Notes:** Completing or cancelling an exercise updates its appearance, button, daily count and progress bar. My previous browser test confirmed that repeated clicks kept the count between 0 / 3 and 3 / 3.
+
+**Criterion 3:** The user can track practice across the week.
+- **Status:** 🟡 Partly
+- **Notes:** The weekly list responds to today’s exercise completion, but it still uses sample data and identifies Saturday as today. It does not yet track actual dates.
+
+**Criterion 4:** The user can view and edit their practice plan.
+- **Status:** ❌ Missing
+- **Notes:** A plan summary is visible, but the View plan and Edit plan buttons are disabled. I still intend to make these controls functional.
+
+**Criterion 5:** The user’s practice records are saved between visits.
+- **Status:** ❌ Missing
+- **Notes:** Progress resets after refreshing the page. Saving completed exercises and restoring previous records remain future work.
+
+**Changes since Week 1:** The main goal remains daily practice and progress tracking. Plan editing and saved records are still intended features, rather than removed requirements. The current version focuses on reversible exercise completion and reflection feedback.
+
+#### USER TEST NOTES
+
+**Maker:** Shikuan Zhu
+**Tester:** [ ]
+
+**Who the user is:** A beginner guitar player who wants a manageable daily routine and a clear way to track practice progress.
+
+**Task 1 (full main story):** Imagine you have 15 minutes to practice guitar. Find today’s routine, record all three exercises as finished, and check how this affects your daily and weekly progress.
+
+- **Completed?** [Yes / With trouble / No]
+- **Where they hesitated or got stuck:** [Fill in during testing.]
+- **What they said they expected:** [Fill in during testing.]
+
+**Task 2:** You accidentally recorded an exercise as finished. Correct your progress so it reflects what you actually completed.
+
+- **Completed?** [Yes / With trouble / No]
+- **Where they hesitated or got stuck:** [Fill in during testing.]
+- **What they said they expected:** [Fill in during testing.]
+
+**Task 3:** After finishing today’s practice, express how difficult it felt and see how the page responds.
+
+- **Completed?** [Yes / With trouble / No]
+- **Where they hesitated or got stuck:** [Fill in during testing.]
+- **What they said they expected:** [Fill in during testing.]
+
+**Tester’s one-line takeaway:**
+
+#### PUNCH LIST
+
+**MUST SHIP**
+
+- Save completed exercise IDs and restore them after refreshing. Without this, users lose their progress between visits. *(Story audit, Criterion 5)*
+- Replace the fixed Saturday label with the actual local date and weekday. *(Story audit, Criterion 3)*
+- Save practice results by date so the weekly record shows real history instead of sample completions. On a new day, start with no exercises completed and keep earlier results. *(Story audit, Criteria 3 and 5)*
+
+**NICE TO HAVE**
+
+- Make View plan show the current routine and its exercise details. *(Story audit, Criterion 4 — partially addresses the missing plan controls)*
+
+**CUT**
+
+- Editing or customizing the practice plan: this supporting feature would require additional controls and changes to the fixed routine. I will keep one beginner plan this semester so I can finish reliable progress tracking. *(Story audit, Criterion 4)*
+
+**User-test follow-up:** Add every observed hesitation or failure after testing, then prioritize issues that prevent users from completing the main story.
+
+
 ### Week 10 — November 22, 2026
 
 **Event Plan**
