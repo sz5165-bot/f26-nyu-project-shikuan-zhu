@@ -472,7 +472,7 @@ progress::-moz-progress-bar {
 }
 
 #plan .panel > p {
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .plan-actions {
@@ -488,6 +488,12 @@ progress::-moz-progress-bar {
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 400;
+}
+
+/* Explain the unavailable plan controls. */
+#plan-availability {
+  margin-top: 16px;
+  line-height: 1.5;
 }
 
 /* week-list: seven columns align each weekday label with its status marker. */
@@ -531,6 +537,7 @@ progress::-moz-progress-bar {
 
 .week-summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
@@ -544,6 +551,14 @@ progress::-moz-progress-bar {
 
 .week-summary p:last-child {
   font-size: 13px;
+}
+
+/* Show where practice records are stored, or a saving error. */
+.storage-note {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 /* DAILY REFLECTION */
@@ -571,6 +586,7 @@ progress::-moz-progress-bar {
 
 .reflection-choices {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -579,13 +595,14 @@ progress::-moz-progress-bar {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   min-height: 44px;
-  padding: 8px 4px;
+  padding: 8px;
   border: 1px solid var(--color-background);
   border-radius: 24px;
-  font-size: 12px;
+  font-size: 16px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -610,6 +627,11 @@ a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 4px;
+}
+
+/* Keep keyboard focus visible on completed green cards. */
+.practice-step-button:focus-visible {
+  outline-color: currentColor;
 }
 
 /* FOOTER */
