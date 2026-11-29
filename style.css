@@ -550,7 +550,7 @@ progress::-moz-progress-bar {
 }
 
 .week-summary p:last-child {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 /* Show where practice records are stored, or a saving error. */

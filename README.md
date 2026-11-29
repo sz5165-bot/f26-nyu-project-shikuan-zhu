@@ -1,11 +1,37 @@
 # Guitar Daily
 
 **Latest mockups:** [Mobile](mockups/mobile-370.jpg) · [Desktop](mockups/desktop-1440.jpg)  
-**Live site:** Not published yet.
+**Live site:** [Guitar Daily](https://sz5165-bot.github.io/f26-nyu-project-shikuan-zhu/)
 
 ## Project Log
 
 ### Week 11 — November 23, 2026
+
+**Main user story:** As a beginner guitar player, I want to practice for 15 minutes every day and track my progress so I can build a consistent practice habit.
+
+**Live page:** [Guitar Daily](https://sz5165-bot.github.io/f26-nyu-project-shikuan-zhu/)
+
+**Punch list results**
+- Must-ship items finished:
+  - Saved completed exercise IDs and confirmed refresh recovery through AI-assisted live-browser testing.
+  - Replaced the fixed Saturday label with the actual local weekday.
+  - Stored records by date and generated the current Monday-to-Sunday week. Date rollover and previous-record retention passed simulated tests.
+- Items I cut, and why:
+  - Plan editing and customization: I kept one beginner routine to focus on reliable progress tracking.
+- View plan remains an unimplemented supporting feature. Both plan controls are disabled and visibly explained.
+- Remaining verification: browser testing across an actual date change.
+
+**What my user test showed:** YICHEN XIANG completed all three tasks. They briefly hesitated over whether to click the card background or the status text, and needed time to find Daily Reflection. I recorded clearer exercise controls and easier access to reflection as usability follow-ups. Saving progress and replacing sample weekly records were separate issues identified through my story audit.
+
+**What changed since my Week 4 mockup, and why (if anything):** I kept the overall layout and placed completion controls inside the existing cards. Incomplete cards now use purple, gray and purple; completed cards turn green. I replaced the mockup’s sample progress with real records, so a new user starts at 0 / 3 instead of having Chords already completed. I also added explanations for unavailable plan controls and browser-based storage.
+
+**The hardest problem this semester, and how I solved it:** Keeping the cards, daily progress and weekly total consistent was the hardest part. I replaced a counter with a Set of completed exercise IDs and used `render()` to calculate the displays from that state. This week, I added dated records so progress can be restored without saving individual visual changes.
+
+**Final live-site testing:** I testing on GitHub Pages confirmed that completion and cancellation survived refresh, all three reflection choices displayed the correct feedback, and repeated clicks kept progress consistent. No Console errors or warnings were captured. The page had no horizontal overflow at 375px or 1440px. Date rollover and week boundaries passed simulated tests; browser testing across an actual date change remains unverified.
+
+**What I'd build next if I had more time:** I would add plan customization and save reflection choices by date. Current practice records are stored only in the same browser and are not synced across devices.
+
+**AI use:** I used AI to help investigate code I did not fully understand, especially saving a Set as an array, restoring records and handling date changes. AI provided code comparisons and explained how the saved data connects to `render()`. I reviewed the changes step by step; automated checks do not replace my final browser testing.
 
 #### USER STORY AUDIT
 
@@ -20,64 +46,85 @@
 - **Notes:** Completing or cancelling an exercise updates its appearance, button, daily count and progress bar. My previous browser test confirmed that repeated clicks kept the count between 0 / 3 and 3 / 3.
 
 **Criterion 3:** The user can track practice across the week.
-- **Status:** 🟡 Partly
-- **Notes:** The weekly list responds to today’s exercise completion, but it still uses sample data and identifies Saturday as today. It does not yet track actual dates.
+- **Status:** ✅ Done
+- **Notes:** The page generates the current Monday-to-Sunday week using local dates and saved practice records. Completing all three exercises marks today complete; cancelling one removes that mark. Browser testing confirmed today's updates. Historical-record retention and week boundaries passed simulated tests.
 
 **Criterion 4:** The user can view and edit their practice plan.
-- **Status:** ❌ Missing
-- **Notes:** A plan summary is visible, but the View plan and Edit plan buttons are disabled. I still intend to make these controls functional.
+- **Status:** Cut from this semester's interactive scope.
+- **Notes:** The fixed beginner routine and plan summary remain visible. Plan editing was cut to prioritize reliable practice tracking. A separate View plan feature was not built. Both controls are disabled and have a visible explanation.
 
 **Criterion 5:** The user’s practice records are saved between visits.
-- **Status:** ❌ Missing
-- **Notes:** Progress resets after refreshing the page. Saving completed exercises and restoring previous records remain future work.
+- **Status:** ✅ Done
+- **Notes:** Completed exercise IDs are saved by date in localStorage. AI-assisted live-browser testing confirmed that completion and cancellation survived refresh. Records stay in the same browser and are not synced across devices.
 
-**Changes since Week 1:** The main goal remains daily practice and progress tracking. Plan editing and saved records are still intended features, rather than removed requirements. The current version focuses on reversible exercise completion and reflection feedback.
+**Changes since Week 1:** The main goal remains daily practice and progress tracking. Saved practice records are now implemented in the browser. Plan editing and customization were cut from this semester's scope. The project uses one fixed beginner routine, reversible completion and reflection feedback.
 
 #### USER TEST NOTES
 
 **Maker:** Shikuan Zhu
-**Tester:** [ ]
+**Tester:** YICHEN XIANG
 
 **Who the user is:** A beginner guitar player who wants a manageable daily routine and a clear way to track practice progress.
 
 **Task 1 (full main story):** Imagine you have 15 minutes to practice guitar. Find today’s routine, record all three exercises as finished, and check how this affects your daily and weekly progress.
 
-- **Completed?** [Yes / With trouble / No]
-- **Where they hesitated or got stuck:** [Fill in during testing.]
-- **What they said they expected:** [Fill in during testing.]
+- **Completed?** Yes.
+- **Where they hesitated or got stuck:** No obvious hesitation was observed. The visual layout and practice sequence were easy to follow.
+- **What they said they expected:** A clear practice sequence with visible progress updates.
 
 **Task 2:** You accidentally recorded an exercise as finished. Correct your progress so it reflects what you actually completed.
 
-- **Completed?** [Yes / With trouble / No]
-- **Where they hesitated or got stuck:** [Fill in during testing.]
-- **What they said they expected:** [Fill in during testing.]
+- **Completed?** With trouble.
+- **Where they hesitated or got stuck:** The tester briefly hesitated over whether to click the card background or the status text, then successfully cancelled completion.
+- **What they said they expected:** A clearer indication of which part of the card was clickable.
 
 **Task 3:** After finishing today’s practice, express how difficult it felt and see how the page responds.
 
-- **Completed?** [Yes / With trouble / No]
-- **Where they hesitated or got stuck:** [Fill in during testing.]
-- **What they said they expected:** [Fill in during testing.]
+- **Completed?** With trouble.
+- **Where they hesitated or got stuck:** The tester needed time to find Daily Reflection because it was farther down the page.
+- **What they said they expected:** Reflection choices that were easier to find after completing the exercises.
 
-**Tester’s one-line takeaway:**
+**Tester’s one-line takeaway (summarized from observations):** Make exercise controls more obvious and make Daily Reflection easier to find.
 
 #### PUNCH LIST
 
 **MUST SHIP**
 
-- Save completed exercise IDs and restore them after refreshing. Without this, users lose their progress between visits. *(Story audit, Criterion 5)*
-- Replace the fixed Saturday label with the actual local date and weekday. *(Story audit, Criterion 3)*
-- Save practice results by date so the weekly record shows real history instead of sample completions. On a new day, start with no exercises completed and keep earlier results. *(Story audit, Criteria 3 and 5)*
+- [x] Save completed exercise IDs and restore them after refreshing.
+  Source: Story audit, Criterion 5.
+  Verification: AI-assisted live-browser testing.
 
-**NICE TO HAVE**
+- [x] Replace the fixed Saturday label with the actual local weekday.
+  Source: Story audit, Criterion 3.
+  Verification: Live page displayed the correct weekday.
 
-- Make View plan show the current routine and its exercise details. *(Story audit, Criterion 4 — partially addresses the missing plan controls)*
+- [x] Store practice results by date and display real weekly history.
+  Source: Story audit, Criteria 3 and 5.
+  Verification: Today's updates passed live-browser testing.
+  Date rollover and history retention passed simulated tests.
+
+**NICE TO HAVE — NOT COMPLETED**
+
+- Add a separate View plan feature.
+  Source: Story audit, Criterion 4.
+  The routine is already visible on the main page.
+
+- Make the exercise completion controls easier to identify.
+  Source: User test, Task 2.
+  The tester completed the task but briefly hesitated.
+
+- Make Daily Reflection easier to find after practice.
+  Source: User test, Task 3.
+  The tester found it after searching.
 
 **CUT**
 
-- Editing or customizing the practice plan: this supporting feature would require additional controls and changes to the fixed routine. I will keep one beginner plan this semester so I can finish reliable progress tracking. *(Story audit, Criterion 4)*
+- Plan editing and customization: I kept one beginner routine
+  to focus on reliable daily and weekly progress tracking.
 
-**User-test follow-up:** Add every observed hesitation or failure after testing, then prioritize issues that prevent users from completing the main story.
+**REMAINING VERIFICATION**
 
+- Test the page across an actual local date change in the browser.
 
 ### Week 10 — November 22, 2026
 
