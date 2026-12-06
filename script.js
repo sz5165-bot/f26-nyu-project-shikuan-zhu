@@ -236,7 +236,7 @@ function render() {
   ).length;
   const dayIsComplete = completedCount === total;
 
-  // Draw every card from its own completion state.
+// Draw every card from its own completion state.  
 practiceCards.forEach((card) => {
   const id = card.dataset.exercise;
   const isComplete = completedExercises.has(id);
@@ -349,6 +349,9 @@ button.addEventListener("click", () => {
 
   const id = card.dataset.exercise;
 
+  // Remove the previous animation before updating completion.
+  card.classList.remove("is-completing");
+
   if (completedExercises.has(id)) {
     completedExercises.delete(id);
   } else {
@@ -357,6 +360,12 @@ button.addEventListener("click", () => {
 
   savePracticeHistory();
   render();
+
+  // Play the pop only when the user marks this exercise complete.
+  if (completedExercises.has(id)) {
+    void card.offsetWidth;
+    card.classList.add("is-completing");
+  }
 });
 });
 

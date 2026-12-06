@@ -5,6 +5,26 @@
 
 ## Project Log
 
+### Week 12 — December 5, 2026
+
+**Goal:** Add meaningful motion and make exercise completion controls easier to identify.
+
+**What changed:** I gave the completion controls visible borders and a minimum height of 44px, responding to Yichen’s uncertainty about where to click. Completed cards now briefly scale up by 7% and return to their original size over 320ms. Card colors transition smoothly, and Continue Practice changes from green to purple on hover, then returns to green when the pointer leaves.
+
+**Why this motion:** The card pop confirms a successful completion action. It plays only when an exercise is marked complete, not when completion is cancelled or saved progress is restored after refreshing. The hover transition helps identify Continue Practice as interactive.
+
+**Design decision:** I tried a “Done! How did it feel?” shortcut below the cards but removed it because it added space and disrupted my layout. Making Daily Reflection easier to find remains a usability follow-up.
+
+**Accessibility:** A prefers-reduced-motion media query disables the transitions and card animation for users who prefer reduced motion.
+
+**What was hard, and what I tried:** The original color transition felt too subtle. I compared button press, card pop and combined hover effects in an interactive preview. I chose the card pop and increased its scale from 1.015 to 1.07. I also learned to remove the animation class before adding it again so repeated completion actions can replay the effect.
+
+**Testing:** Code review and simulated interaction tests confirmed that completion triggers the animation class, cancellation removes it, and refresh recovery does not trigger it. Final browser testing of the animation, hover colors, reduced-motion behavior and layouts at 375px and 1440px is pending.
+
+**Next steps:** Test the final motion on GitHub Pages and revisit access to Daily Reflection without adding another content block.
+
+**AI use:** I used AI help debug changes I did not fully understand. Comparing the original and revised code helped me understand how CSS keyframes control the effect while JavaScript decides when it plays.
+
 ### Week 11 — November 23, 2026
 
 **Main user story:** As a beginner guitar player, I want to practice for 15 minutes every day and track my progress so I can build a consistent practice habit.
