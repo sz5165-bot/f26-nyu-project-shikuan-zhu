@@ -5,6 +5,8 @@
 
 ## Project Log
 
+### Week 13
+
 ### Week 12 — December 5, 2026
 
 **Goal:** Add meaningful motion and make exercise completion controls easier to identify.
