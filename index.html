@@ -186,7 +186,7 @@
 </article>
 
         <!-- RHYTHM EXERCISE -->
-        <article id="rhythm-card" class="practice-card card-surface" data-exercise="rhythm">
+        <article class="practice-card card-surface" data-exercise="rhythm">
           <h3>Rhythm</h3>
 
           <p>
@@ -208,7 +208,7 @@
         </article>
 
         <!-- SONG SECTION EXERCISE -->
-        <article id="song-section-card" class="practice-card card-accent" data-exercise="song-section">
+        <article class="practice-card card-accent" data-exercise="song-section">
           <h3>Song Section</h3>
 
           <p>
@@ -233,36 +233,31 @@
     </section>
 
     <!-- YOUR PLAN SECTION -->
-    <section id="plan" aria-labelledby="plan-heading">
-      <h2 id="plan-heading">Your Plan</h2>
+<section id="plan" aria-labelledby="plan-heading">
+  <h2 id="plan-heading">Your Plan</h2>
 
   <div class="panel">
-    <h3>Beginner Foundations</h3>
+    <h3 id="plan-title">Beginner Foundations</h3>
     <p>3 exercises / 15 minutes daily</p>
 
-    <!-- Plan controls are not implemented in this version. -->
     <div class="plan-actions">
-      <button
-        class="button button-dark"
-        type="button"
-        aria-describedby="plan-availability"
-        disabled
-      >
+      <a class="button button-dark" href="#practice">
         View plan
-      </button>
+      </a>
 
       <button
         class="button button-accent"
         type="button"
-        aria-describedby="plan-availability"
-        disabled
+        id="edit-plan"
+        aria-haspopup="dialog"
+        aria-controls="plan-dialog"
       >
         Edit plan
       </button>
     </div>
 
     <p id="plan-availability">
-      Plan controls are not available yet. Follow the routine above.
+      Choose your own three exercises. Five minutes each.
     </p>
   </div>
 </section>
@@ -345,7 +340,55 @@
           <!-- Reflection choices are not saved yet. -->
         </div>
       </section>
-    </main>
+        </main>
+
+    <!-- PLAN EDITOR: opens above the page without changing its layout. -->
+    <dialog
+      id="plan-dialog"
+      aria-labelledby="plan-dialog-title"
+      aria-describedby="plan-help"
+    >
+      <form id="plan-form">
+        <h2 id="plan-dialog-title">
+          Build your daily routine
+        </h2>
+
+        <p id="plan-help">
+          Choose exactly three exercises for a 15-minute routine.
+          Completed exercises you keep stay complete;
+          new choices start fresh.
+        </p>
+
+        <fieldset id="plan-options">
+          <legend>Available exercises · 5 minutes each</legend>
+
+          <!-- JavaScript creates the six exercise choices here. -->
+        </fieldset>
+
+        <p
+          id="plan-feedback"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div class="plan-dialog-actions">
+          <button
+            class="button button-dark"
+            type="button"
+            id="cancel-plan"
+          >
+            Cancel
+          </button>
+
+          <button
+            class="button button-accent"
+            type="submit"
+          >
+            Save plan
+          </button>
+        </div>
+      </form>
+    </dialog>
 
     <!-- FOOTER -->
     <footer class="site-footer">

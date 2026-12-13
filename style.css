@@ -879,3 +879,108 @@ button:focus-visible {
     animation: none;
   }
 }
+
+/* PLAN EDITOR */
+/* Open above the page without changing the main layout. */
+#plan-dialog {
+  width: min(600px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow-y: auto;
+
+  border: 0;
+  border-radius: 24px;
+
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 16px/1.5 var(--font-body);
+}
+
+/* Dim the original page while the editor is open. */
+#plan-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+#plan-help {
+  margin-bottom: 24px;
+}
+
+/* Six choices stay inside the dialog. */
+#plan-options {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+#plan-options legend {
+  margin-bottom: 16px;
+  font: inherit;
+}
+
+/* Unselected choices use the same gray surface as the main page. */
+.plan-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  margin-bottom: 12px;
+  padding: 16px;
+
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Highlight selected exercises using the existing palette. */
+
+/* Selected choices match the main page's completed cards. */
+.plan-option:has(input:checked) {
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+.plan-option input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.plan-option input:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.plan-option > span {
+  min-width: 0;
+}
+
+.plan-option strong,
+.plan-option span span {
+  display: block;
+}
+
+.plan-option span span {
+  margin-top: 4px;
+}
+
+/* Selection count and validation feedback. */
+#plan-feedback {
+  margin: 16px 0;
+}
+
+/* Let the actions wrap on narrow screens. */
+.plan-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.plan-dialog-actions .button {
+  flex: 1 1 140px;
+}
